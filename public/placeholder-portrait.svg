@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Portrait placeholder">
+  <rect width="800" height="1000" fill="#dcdcdc"/>
+  <g fill="#b6b6b6">
+    <circle cx="400" cy="380" r="150"/>
+    <path d="M170 1000 C170 720 270 600 400 600 C530 600 630 720 630 1000 Z"/>
+  </g>
+  <text x="400" y="930" text-anchor="middle" fill="#8a8a8a" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="600" letter-spacing="8">PORTRAIT</text>
+</svg>

@@ -1,26 +1,179 @@
 @import "tailwindcss";
 
+/* ------------------------------------------------------------------ *
+ * Design tokens (recreating https://www.bdsn.club/)
+ * ------------------------------------------------------------------ */
+@theme {
+  --color-bg: #ffffff;
+  --color-fg: #0d0d0d;
+  --color-muted: #8a8a8a;
+  --color-subtle: #b9b9b9;
+  --color-line: #e6e6e6;
+  --color-surface: #f3f3f3;
+  /* soft mint/teal side-tab accent */
+  --color-accent: #a6d7cd;
+  --color-accent-strong: #8fc9bd;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+  /* fluid display sizes used by the giant headlines */
+  --text-display: clamp(2.5rem, 11vw, 11rem);
+  --text-display--line-height: 0.9;
+}
+
+/* ------------------------------------------------------------------ *
+ * Dark mode — color-scheme only; CSS vars are set via JS style.setProperty
+ * ------------------------------------------------------------------ */
+html.dark {
+  color-scheme: dark;
+}
+
+/* Temporarily added by JS during theme toggle for smooth color transitions */
+.theme-transitioning,
+.theme-transitioning *,
+.theme-transitioning *::before,
+.theme-transitioning *::after {
+  transition:
+    background-color 0.4s ease,
+    background 0.4s ease,
+    color 0.3s ease,
+    border-color 0.35s ease,
+    fill 0.3s ease,
+    stroke 0.3s ease !important;
+  transition-delay: 0s !important;
+}
+
+/* ------------------------------------------------------------------ *
+ * Base
+ * ------------------------------------------------------------------ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+* {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-bg);
+  color: var(--color-fg);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--color-fg);
+  color: var(--color-bg);
+}
+
+/* thin, unobtrusive scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #d8d8d8;
+  border-radius: 9999px;
+}
+
+/* ------------------------------------------------------------------ *
+ * Lenis smooth scroll (official recommended styles)
+ * ------------------------------------------------------------------ */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+/* ------------------------------------------------------------------ *
+ * Custom cursor: hide the native one on precise-pointer devices
+ * ------------------------------------------------------------------ */
+@media (hover: hover) and (pointer: fine) {
+  html.has-custom-cursor,
+  html.has-custom-cursor * {
+    cursor: none !important;
+  }
+}
+
+/* ------------------------------------------------------------------ *
+ * About section — rotating icon
+ * ------------------------------------------------------------------ */
+@keyframes about-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ------------------------------------------------------------------ *
+ * Skill tag animated border
+ * ------------------------------------------------------------------ */
+@keyframes tag-border-breathe {
+  0%, 100% {
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-fg) 20%, transparent);
+  }
+  50% {
+    box-shadow: inset 0 0 0 1px var(--color-accent-strong);
+  }
+}
+
+.skill-tag-border {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-fg) 20%, transparent);
+  animation: tag-border-breathe 3.5s ease-in-out infinite;
+  animation-delay: var(--tag-delay, 0s);
+}
+
+/* ------------------------------------------------------------------ *
+ * Helpers
+ * ------------------------------------------------------------------ */
+/* each line/word of a RevealText sits in this clipped mask */
+.reveal-mask {
+  display: block;
+  overflow: hidden;
+}
+.reveal-line {
+  display: block;
+  will-change: transform;
+}
+
+/* keep giant headlines from ever pushing horizontal scroll */
+.display-type {
+  font-size: var(--text-display);
+  line-height: var(--text-display--line-height);
+  letter-spacing: -0.03em;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+/* ------------------------------------------------------------------ *
+ * Reduced motion: drop smooth scroll + animation flourishes
+ * ------------------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
 }
