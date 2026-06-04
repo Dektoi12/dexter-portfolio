@@ -65,32 +65,34 @@ export default function Preloader() {
           exit={{ y: "-100%" }}
           transition={{ duration: 0.9, ease: EASE }}
         >
-          <div className="flex items-center justify-between text-[11px] font-medium uppercase tracking-[0.25em] text-bg/60">
+          <div className="flex items-center justify-center text-[11px] font-medium uppercase tracking-[0.25em] text-bg/60">
             <span>Portfolio</span>
-            <span>©2026</span>
           </div>
 
-          {/* center wordmark */}
+          {/* battery icon */}
           <div className="flex flex-1 items-center justify-center">
-            <div className="overflow-hidden">
-              <motion.span
-                initial={{ y: "110%" }}
-                animate={{ y: 0 }}
-                transition={{ duration: 1, ease: EASE, delay: 0.1 }}
-                className="block text-[18vw] font-bold uppercase leading-none tracking-tight md:text-[12vw]"
-              >
-                BDSN
-              </motion.span>
+            <div>
+              <div className="flex items-center">
+                {/* battery body */}
+                <div className="relative h-[22vw] w-[56vw] rounded-[3vw] border-[3px] border-bg p-[5px] md:h-[11vw] md:w-[28vw] md:rounded-[2vw]">
+                  {/* inner fill container */}
+                  <div className="relative h-full w-full overflow-hidden rounded-[2.2vw] md:rounded-[1.4vw]">
+                    {/* fill bar — grows left to right */}
+                    <div
+                      className="absolute inset-y-0 left-0 bg-bg"
+                      style={{ width: `${count}%` }}
+                    />
+                  </div>
+                </div>
+                {/* nub */}
+                <div className="h-[9vw] w-[2.5vw] rounded-r-[1vw] bg-bg md:h-[4.5vw] md:w-[1.2vw] md:rounded-r-[0.5vw]" />
+              </div>
             </div>
           </div>
 
-          <div className="flex items-end justify-between">
+          <div className="flex items-end justify-center">
             <span className="text-[11px] font-medium uppercase tracking-[0.25em] text-bg/60">
-              Loading
-            </span>
-            <span className="text-[16vw] font-bold leading-none tracking-tight md:text-[8vw]">
-              {count}
-              <span className="align-top text-[0.4em]">%</span>
+              DEX.
             </span>
           </div>
         </motion.div>

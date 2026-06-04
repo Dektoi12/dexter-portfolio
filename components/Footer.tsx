@@ -16,7 +16,7 @@ export default function Footer() {
     <footer className="flex items-center justify-between border-t border-line px-5 py-8 text-xs font-medium uppercase tracking-[0.14em] text-fg md:px-10 md:text-sm lg:px-16">
       <span>
         ©2026 {/* TODO: your brand */}
-        <span className="text-muted">BDSN.CLUB</span>
+        <span className="text-muted">DEX.</span>
       </span>
       <AnimatedLink href="#" onClick={toTop}>
         Go back to top

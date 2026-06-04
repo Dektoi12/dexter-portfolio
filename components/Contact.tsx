@@ -4,7 +4,6 @@ import Image from "next/image";
 import { useRef } from "react";
 import { useGSAP } from "@gsap/react";
 import { gsap } from "@/lib/gsap";
-import ScrollHighlightText from "@/components/ui/ScrollHighlightText";
 import HeroHeadline from "@/components/HeroHeadline";
 import MagneticButton from "@/components/ui/MagneticButton";
 import AnimatedLink from "@/components/ui/AnimatedLink";
@@ -12,7 +11,7 @@ import AnimatedLink from "@/components/ui/AnimatedLink";
 const SOCIALS = ["Instagram", "LinkedIn", "Behance"];
 
 const BIO =
-  "I'm Bala, a product designer based in Bangalore, India, who believes in a synergy of form and function. It's not just about making things work; it's about creating a harmonious blend where aesthetics enhance functionality";
+  "Websites that look incredible and perform even better. I help businesses, startups, and individuals launch standout digital products — designing and building in Wordpress, Webflow, and Framer, plus strong design systems that scale and efficient AI automation workflows.";
 
 export default function Contact() {
   const ref = useRef<HTMLElement>(null);
@@ -96,11 +95,9 @@ export default function Contact() {
       </div>
 
       {/* bio / about */}
-      <ScrollHighlightText
-        as="p"
-        text={BIO.toUpperCase()}
-        className="mt-16 max-w-4xl text-base font-medium uppercase leading-relaxed tracking-[0.04em] text-muted sm:text-xl md:text-2xl"
-      />
+      <p className="mt-16 max-w-4xl text-base font-medium leading-relaxed tracking-[0.04em] text-muted sm:text-xl md:text-2xl">
+        {BIO}
+      </p>
 
       {/* socials */}
       <nav className="mt-12 flex flex-wrap items-center justify-center gap-x-10 gap-y-4 text-sm font-semibold uppercase tracking-[0.12em]">

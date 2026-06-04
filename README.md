@@ -1,9 +1,8 @@
-# Portfolio — bdsn.club recreation
+# Dexter — Portfolio
 
-A faithful, motion-rich recreation of the homepage of
-[bdsn.club](https://www.bdsn.club/) (Balavignesh, Senior Product Designer),
-built as a single-page Next.js app. All images are generic placeholders and all
-external links point to `#` so you can drop in your own content.
+A motion-rich, single-page portfolio for **Dexter | Web Designer**, built with
+Next.js. Images are generic placeholders and external links point to `#` so the
+remaining content can be dropped in over time.
 
 ## Tech stack
 
@@ -37,11 +36,12 @@ Everything is searchable by `// TODO:` comments. Key spots:
 | What | File |
 | --- | --- |
 | Page title / meta | `app/layout.tsx` |
-| Hero headline, subline, name, location, live clock | `components/Hero.tsx` |
+| Hero headline, subline, name, live clock | `components/Hero.tsx` |
 | Projects (titles, descriptions, images) | `components/Work.tsx` → `PROJECTS` |
+| Skills / tools marquee | `components/WorkedWith.tsx` → `WORDS` |
+| About copy | `components/About.tsx` |
 | Contact headline, bio, social links | `components/Contact.tsx` |
 | Footer copyright / back-to-top | `components/Footer.tsx` |
-| Side tab (monogram + "Honors") | `components/RightTab.tsx` |
 | Menu links | `components/MenuOverlay.tsx` → `ITEMS` |
 | Colors, fonts, display type scale | `app/globals.css` (`@theme`) |
 
@@ -60,16 +60,15 @@ remove the `dangerouslyAllowSVG` option in `next.config.ts`.
 
 ```
 app/
-  layout.tsx        # fonts + global chrome (SmoothScroll, Preloader, Cursor, RightTab, Menu)
+  layout.tsx        # fonts + global chrome (SmoothScroll, Preloader, Cursor, Menu)
   page.tsx          # Hero · Work · Contact · Footer
   globals.css       # design tokens + base styles
 components/
   SmoothScroll.tsx  # Lenis + GSAP ScrollTrigger sync (exposes useLenis())
-  Preloader.tsx     # 0→100 counter + curtain wipe
+  Preloader.tsx     # battery-fill loader + curtain wipe
   Cursor.tsx        # dot/ring custom cursor (desktop only)
-  RightTab.tsx      # fixed mint "W. / Honors" side tab
-  MenuOverlay.tsx   # full-screen menu (opened by the hero dots button)
-  Hero.tsx  Work.tsx  Contact.tsx  Footer.tsx
+  MenuOverlay.tsx   # full-screen menu (opened by the hero menu button)
+  Hero.tsx  Work.tsx  WorkedWith.tsx  About.tsx  Contact.tsx  Footer.tsx
   providers/UIProvider.tsx
   ui/               # RevealText, ScrollHighlightText, MagneticButton, AnimatedLink
 lib/

@@ -104,7 +104,7 @@ export default function MenuOverlay() {
         >
           {/* top bar */}
           <div className="flex items-center justify-between px-5 py-6 md:px-10 lg:px-16">
-            <span className="text-lg font-bold tracking-tight">W.</span>
+            <span className="text-lg font-bold tracking-tight">DEX.</span>
             <button
               type="button"
               onClick={() => setMenuOpen(false)}

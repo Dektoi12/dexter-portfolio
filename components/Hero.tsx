@@ -1,5 +1,6 @@
 "use client";
 
+import React from "react";
 import RevealText from "@/components/ui/RevealText";
 import HeroHeadline from "@/components/HeroHeadline";
 import MagneticButton from "@/components/ui/MagneticButton";
@@ -43,9 +44,12 @@ export default function Hero() {
       </header>
 
       {/* center headline */}
-      <div className="flex flex-1 flex-col items-center justify-center py-16 text-center">
+      <div
+        className="flex flex-1 flex-col items-center justify-center py-16 text-center"
+        style={{ "--text-display": "clamp(2rem, 10vw, 7.5rem)" } as React.CSSProperties}
+      >
         <HeroHeadline
-          lines={["DITCHING FORM", "IS AN OFFENSE"]}
+          lines={["PIXEL-PERFECT", "PURPOSE-DRIVEN"]}
           className="display-type text-fg"
         />
         <RevealText
@@ -56,8 +60,8 @@ export default function Hero() {
           stagger={0.1}
           duration={0.9}
           lines={[
-            "IT'S ALL ABOUT BLENDING FORM & FUNCTION SEAMLESSLY LIKE A",
-            "FLAWLESS MIX OF WHISKEY AND ICE",
+            "UI/UX AND WEB DESIGN THAT BALANCES AESTHETICS WITH USABILITY",
+            "SO YOUR BRAND FEELS EFFORTLESS TO USE AND IMPOSSIBLE TO FORGET",
           ]}
           className="mt-7 max-w-2xl text-[11px] font-medium uppercase leading-relaxed tracking-[0.16em] text-muted sm:text-xs"
         />
@@ -66,7 +70,7 @@ export default function Hero() {
       {/* bottom bar */}
       <footer className="flex items-end justify-between text-[11px] font-medium uppercase tracking-[0.15em]">
         <span className="text-muted">
-          Product Designer
+          UI/UX | Web Designer
           <span className="mx-1.5 text-subtle">|</span>
           <span className="font-extrabold text-fg">Dexter</span>
         </span>

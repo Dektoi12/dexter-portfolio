@@ -14,9 +14,9 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   // TODO: swap in your own name / role
-  title: "Balavignesh — Senior Product Designer",
+  title: "Dexter | Web Designer",
   description:
-    "Product designer based in Bangalore, India, blending form & function seamlessly.",
+    "Web designer crafting pixel-perfect, purpose-driven digital products.",
 };
 
 export default function RootLayout({

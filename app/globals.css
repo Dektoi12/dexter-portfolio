@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /* ------------------------------------------------------------------ *
- * Design tokens (recreating https://www.bdsn.club/)
+ * Design tokens
  * ------------------------------------------------------------------ */
 @theme {
   --color-bg: #ffffff;

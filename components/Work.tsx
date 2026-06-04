@@ -14,18 +14,18 @@ type Project = {
 // TODO: swap titles, descriptions, links and images for your own work.
 const PROJECTS: Project[] = [
   {
-    title: "Obvious Wallet",
-    description: "An account abstraction based Crypto wallet app",
+    title: "Project One",
+    description: "A responsive marketing website designed and built in Webflow",
     image: "/placeholder-wide.svg",
   },
   {
-    title: "Obvious Money",
-    description: "A Non-custodial US dollar banking app",
+    title: "Project Two",
+    description: "An e-commerce storefront with a scalable design system",
     image: "/placeholder-wide.svg",
   },
   {
-    title: "Obvious",
-    description: "Website designs for all the Obvious technology products",
+    title: "Project Three",
+    description: "A brand identity and portfolio site built in Framer",
     image: "/placeholder-wide.svg",
   },
 ];
