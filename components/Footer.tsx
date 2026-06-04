@@ -18,7 +18,7 @@ export default function Footer() {
         ©2026 {/* TODO: your brand */}
         <span className="text-muted">DEX.</span>
       </span>
-      <AnimatedLink href="#" onClick={toTop}>
+      <AnimatedLink href="#top" onClick={toTop}>
         Go back to top
       </AnimatedLink>
     </footer>

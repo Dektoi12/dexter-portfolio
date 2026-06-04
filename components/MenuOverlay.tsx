@@ -11,11 +11,11 @@ const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 const ITEMS = [
   { label: "About", target: "#about" },
   { label: "Projects", target: "#work" },
-  { label: "Services", target: "#" },
+  { label: "Services", target: "#worked-with" },
   { label: "Contact", target: "#contact" },
 ];
 
-const SOCIALS = ["Instagram", "LinkedIn", "Behance"];
+const SOCIALS = ["Instagram", "LinkedIn", "Facebook"];
 
 const list = {
   hidden: {},
@@ -83,13 +83,15 @@ export default function MenuOverlay() {
 
   const go =
     (target: string) => (e: React.MouseEvent<HTMLAnchorElement>) => {
-      setMenuOpen(false);
-      if (target === "#") return;
       e.preventDefault();
-      const el = document.querySelector(target);
-      if (!el) return;
-      if (lenis) lenis.scrollTo(el as HTMLElement, { offset: 0 });
-      else (el as HTMLElement).scrollIntoView({ behavior: "smooth" });
+      lenis?.start(); // restart before closing so scroll fires on a live instance
+      setMenuOpen(false);
+      requestAnimationFrame(() => {
+        const el = document.querySelector(target);
+        if (!el) return;
+        if (lenis) lenis.scrollTo(el as HTMLElement, { offset: 0 });
+        else (el as HTMLElement).scrollIntoView({ behavior: "smooth" });
+      });
     };
 
   return (
@@ -104,7 +106,14 @@ export default function MenuOverlay() {
         >
           {/* top bar */}
           <div className="flex items-center justify-between px-5 py-6 md:px-10 lg:px-16">
-            <span className="text-lg font-bold tracking-tight">DEX.</span>
+            <a
+              href="#top"
+              onClick={go("#top")}
+              data-cursor=""
+              className="text-lg font-bold tracking-tight transition-opacity hover:opacity-60"
+            >
+              DEX.
+            </a>
             <button
               type="button"
               onClick={() => setMenuOpen(false)}

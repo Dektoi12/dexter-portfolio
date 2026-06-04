@@ -25,7 +25,7 @@ export default function LiveClock() {
       </span>
       <span className="font-extrabold text-fg">Online</span>
       <span className="text-subtle">|</span>
-      {time} PHT
+      {time} PHILIPPINE TIME
     </span>
   );
 }

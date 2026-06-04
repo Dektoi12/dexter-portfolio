@@ -27,12 +27,12 @@ export function useUI() {
 
 // CSS vars to override — keys must match the @theme names in globals.css
 const DARK_VARS: Record<string, string> = {
-  "--color-bg": "#0d0d0d",
-  "--color-fg": "#f0f0f0",
-  "--color-muted": "#5c5c5c",
-  "--color-subtle": "#2e2e2e",
-  "--color-line": "#1e1e1e",
-  "--color-surface": "#161616",
+  "--color-bg": "#1f1f1f",
+  "--color-fg": "#efe7da",
+  "--color-muted": "#908a7e",
+  "--color-subtle": "#4a4742",
+  "--color-line": "#333130",
+  "--color-surface": "#2b2a28",
 };
 
 function applyDark(root: HTMLElement) {

@@ -20,7 +20,7 @@ export default function About() {
           playsInline
         />
         {/* Placeholder shown until a real video src is set */}
-        <div className="absolute inset-0 bg-gradient-to-br from-neutral-900 via-neutral-950 to-black" />
+        <div className="absolute inset-0 bg-gradient-to-br from-[#2b2a28] via-[#1f1f1f] to-[#141312]" />
         {/* Legibility overlay */}
         <div className="absolute inset-0 bg-black/40" />
       </div>
@@ -30,11 +30,11 @@ export default function About() {
         lines={["ABOUT ME"]}
         as="h2"
         trigger="scroll"
-        className="display-type text-white"
+        className="display-type text-[#efe7da]"
       />
 
       {/* ── Body copy ─────────────────────────────────── */}
-      <div className="mt-10 flex flex-col gap-3 text-white">
+      <div className="mt-10 flex flex-col gap-3 text-[#efe7da]">
         <ScrollHighlightText
           text="NICE TO MEET YOU!"
           className="text-xl font-bold sm:text-2xl"

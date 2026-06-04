@@ -16,8 +16,8 @@ export default function DarkModeToggle() {
       onClick={toggleDarkMode}
       className="relative h-8 w-[70px] rounded-full border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fg/30 focus-visible:ring-offset-1"
       style={{
-        backgroundColor: darkMode ? "#0f0f0f" : "#e8e8e8",
-        borderColor: darkMode ? "#2c2c2c" : "#c4c4c4",
+        backgroundColor: darkMode ? "#1f1f1f" : "#e3e3e3",
+        borderColor: darkMode ? "#333130" : "#c2b9a8",
         boxShadow: darkMode
           ? "inset 0 1px 4px rgba(0,0,0,0.6)"
           : "inset 0 1px 2px rgba(0,0,0,0.06), 0 1px 3px rgba(0,0,0,0.1)",
@@ -32,7 +32,7 @@ export default function DarkModeToggle() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2, delay: 0.12 }}
-            className="absolute inset-y-0 left-2.5 flex items-center text-[9px] font-bold uppercase tracking-[0.1em] text-white"
+            className="absolute inset-y-0 left-2.5 flex items-center text-[9px] font-bold uppercase tracking-[0.1em] text-[#efe7da]"
           >
             ON
           </motion.span>
@@ -49,7 +49,7 @@ export default function DarkModeToggle() {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2, delay: 0.12 }}
             className="absolute inset-y-0 right-2.5 flex items-center text-[9px] font-bold uppercase tracking-[0.1em]"
-            style={{ color: "#333" }}
+            style={{ color: "#1f1f1f" }}
           >
             OFF
           </motion.span>
@@ -63,7 +63,9 @@ export default function DarkModeToggle() {
         transition={{ type: "spring", stiffness: 520, damping: 36, mass: 0.7 }}
         style={{
           background:
-            "radial-gradient(circle at 38% 32%, #ffffff 0%, #d0d0d0 100%)",
+            darkMode
+            ? "radial-gradient(circle at 38% 32%, #efe7da 0%, #c2b9a8 100%)"
+            : "radial-gradient(circle at 38% 32%, #efe7da 0%, #ddd4c3 100%)",
           boxShadow: darkMode
             ? "0 2px 8px rgba(0,0,0,0.7), inset 0 1px 2px rgba(255,255,255,0.2)"
             : "0 2px 6px rgba(0,0,0,0.14), 0 1px 2px rgba(0,0,0,0.08), inset 0 1px 2px rgba(255,255,255,0.95)",

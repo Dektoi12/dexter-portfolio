@@ -7,6 +7,7 @@ import MagneticButton from "@/components/ui/MagneticButton";
 import DarkModeToggle from "@/components/ui/DarkModeToggle";
 import LiveClock from "@/components/ui/LiveClock";
 import { useUI } from "@/components/providers/UIProvider";
+import { useLenis } from "@/components/SmoothScroll";
 
 function MenuButton({ onClick }: { onClick: () => void }) {
   return (
@@ -24,6 +25,15 @@ function MenuButton({ onClick }: { onClick: () => void }) {
 
 export default function Hero() {
   const { setMenuOpen } = useUI();
+  const lenis = useLenis();
+
+  const goToContact = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+    const el = document.querySelector("#contact");
+    if (!el) return;
+    if (lenis) lenis.scrollTo(el as HTMLElement, { offset: 0 });
+    else el.scrollIntoView({ behavior: "smooth" });
+  };
 
   return (
     <section
@@ -36,6 +46,7 @@ export default function Hero() {
         <MenuButton onClick={() => setMenuOpen(true)} />
         <MagneticButton
           href="#contact"
+          onClick={goToContact}
           strength={0.3}
           className="rounded-full border border-fg px-5 py-2.5 text-[11px] font-semibold uppercase tracking-[0.15em] transition-colors duration-300 hover:bg-fg hover:text-bg"
         >
@@ -70,7 +81,7 @@ export default function Hero() {
       {/* bottom bar */}
       <footer className="flex items-end justify-between text-[11px] font-medium uppercase tracking-[0.15em]">
         <span className="text-muted">
-          UI/UX | Web Designer
+          AI | UI/UX | Web Designer
           <span className="mx-1.5 text-subtle">|</span>
           <span className="font-extrabold text-fg">Dexter</span>
         </span>

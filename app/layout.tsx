@@ -5,6 +5,7 @@ import SmoothScroll from "@/components/SmoothScroll";
 import { UIProvider } from "@/components/providers/UIProvider";
 import Preloader from "@/components/Preloader";
 import Cursor from "@/components/Cursor";
+import BackToTop from "@/components/BackToTop";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -26,11 +27,12 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={inter.variable}>
-      <body className="bg-bg text-fg antialiased">
+      <body className="bg-bg text-fg antialiased" suppressHydrationWarning>
         <SmoothScroll>
           <UIProvider>
             <Preloader />
             <Cursor />
+            <BackToTop />
             {children}
           </UIProvider>
         </SmoothScroll>

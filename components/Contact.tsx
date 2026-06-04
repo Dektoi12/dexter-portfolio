@@ -8,7 +8,7 @@ import HeroHeadline from "@/components/HeroHeadline";
 import MagneticButton from "@/components/ui/MagneticButton";
 import AnimatedLink from "@/components/ui/AnimatedLink";
 
-const SOCIALS = ["Instagram", "LinkedIn", "Behance"];
+const SOCIALS = ["Instagram", "LinkedIn", "Facebook"];
 
 const BIO =
   "Websites that look incredible and perform even better. I help businesses, startups, and individuals launch standout digital products — designing and building in Wordpress, Webflow, and Framer, plus strong design systems that scale and efficient AI automation workflows.";
@@ -72,11 +72,11 @@ export default function Contact() {
 
       <div className="mt-12">
         <MagneticButton
-          href="#"
+          href="mailto:dexterwebdev12@gmail.com"
           strength={0.4}
           className="rounded-full border border-fg px-8 py-4 text-xs font-semibold uppercase tracking-[0.15em] transition-colors duration-300 hover:bg-fg hover:text-bg"
         >
-          Contact now <span aria-hidden>→</span>
+          Get In Touch <span aria-hidden>→</span>
         </MagneticButton>
       </div>
 

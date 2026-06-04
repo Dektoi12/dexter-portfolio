@@ -4,12 +4,12 @@
  * Design tokens
  * ------------------------------------------------------------------ */
 @theme {
-  --color-bg: #ffffff;
-  --color-fg: #0d0d0d;
-  --color-muted: #8a8a8a;
-  --color-subtle: #b9b9b9;
-  --color-line: #e6e6e6;
-  --color-surface: #f3f3f3;
+  --color-bg: #efe7da;
+  --color-fg: #1f1f1f;
+  --color-muted: #8f887c;
+  --color-subtle: #c2b9a8;
+  --color-line: #ddd4c3;
+  --color-surface: #e3e3e3;
   /* soft mint/teal side-tab accent */
   --color-accent: #a6d7cd;
   --color-accent-strong: #8fc9bd;

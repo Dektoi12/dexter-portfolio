@@ -28,9 +28,19 @@ const PROJECTS: Project[] = [
     description: "A brand identity and portfolio site built in Framer",
     image: "/placeholder-wide.svg",
   },
+  {
+    title: "Project Four",
+    description: "A SaaS dashboard UI with a component-based design system",
+    image: "/placeholder-wide.svg",
+  },
+  {
+    title: "Project Five",
+    description: "A content-driven blog and landing page with AI automation workflows",
+    image: "/placeholder-wide.svg",
+  },
 ];
 
-function ProjectCard({ project, index }: { project: Project; index: number }) {
+function ProjectCard({ project }: { project: Project }) {
   const ref = useRef<HTMLAnchorElement>(null);
 
   useGSAP(
@@ -108,10 +118,10 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
           stagger={0.08}
           start="top 75%"
           text={project.title.toUpperCase()}
-          className="text-5xl font-bold uppercase leading-[0.95] tracking-tight text-white sm:text-7xl lg:text-8xl"
+          className="text-5xl font-bold uppercase leading-[0.95] tracking-tight text-[#efe7da] sm:text-7xl lg:text-8xl"
         />
         <div className="card-meta">
-          <p className="text-base font-medium text-white/85 sm:text-lg">
+          <p className="text-base font-medium text-[#efe7da]/85 sm:text-lg">
             {project.description}
           </p>
         </div>
@@ -123,8 +133,8 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
 export default function Work() {
   return (
     <section id="work" className="relative">
-      {PROJECTS.map((project, i) => (
-        <ProjectCard key={project.title} project={project} index={i} />
+      {PROJECTS.map((project) => (
+        <ProjectCard key={project.title} project={project} />
       ))}
     </section>
   );

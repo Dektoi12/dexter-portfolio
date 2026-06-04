@@ -92,7 +92,6 @@ export default function WorkedWith() {
 
   return (
     <section
-      id="worked-with"
       ref={ref}
       className="relative overflow-hidden bg-bg py-20 md:py-28 lg:py-32"
     >

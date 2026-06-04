@@ -7,39 +7,27 @@ import { useLenis } from "@/components/SmoothScroll";
 import { ScrollTrigger } from "@/lib/gsap";
 
 const EASE: [number, number, number, number] = [0.76, 0, 0.24, 1];
-const DURATION = 2000; // counter run time (ms)
+const DURATION = 2000; // how long the spinner runs (ms)
 
 export default function Preloader() {
-  const [count, setCount] = useState(0);
   const [visible, setVisible] = useState(true);
   const lenis = useLenis();
 
-  // Run the 0 → 100 counter once.
+  // Hold the curtain for DURATION, then hand off to the hero reveal.
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce) {
-      setCount(100);
       setVisible(false);
       markPreloaderDone();
       return;
     }
 
-    let raf = 0;
-    const start = performance.now();
-    const tick = (now: number) => {
-      const p = Math.min((now - start) / DURATION, 1);
-      const eased = 1 - Math.pow(1 - p, 3);
-      setCount(Math.round(eased * 100));
-      if (p < 1) {
-        raf = requestAnimationFrame(tick);
-      } else {
-        // hero reveal begins as the curtain lifts
-        markPreloaderDone();
-        setTimeout(() => setVisible(false), 300);
-      }
-    };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
+    const done = setTimeout(() => {
+      // hero reveal begins as the curtain lifts
+      markPreloaderDone();
+      setTimeout(() => setVisible(false), 300);
+    }, DURATION);
+    return () => clearTimeout(done);
   }, []);
 
   // Keep scroll locked while the curtain is up.
@@ -69,25 +57,13 @@ export default function Preloader() {
             <span>Portfolio</span>
           </div>
 
-          {/* battery icon */}
+          {/* clockwise loading spinner */}
           <div className="flex flex-1 items-center justify-center">
-            <div>
-              <div className="flex items-center">
-                {/* battery body */}
-                <div className="relative h-[22vw] w-[56vw] rounded-[3vw] border-[3px] border-bg p-[5px] md:h-[11vw] md:w-[28vw] md:rounded-[2vw]">
-                  {/* inner fill container */}
-                  <div className="relative h-full w-full overflow-hidden rounded-[2.2vw] md:rounded-[1.4vw]">
-                    {/* fill bar — grows left to right */}
-                    <div
-                      className="absolute inset-y-0 left-0 bg-bg"
-                      style={{ width: `${count}%` }}
-                    />
-                  </div>
-                </div>
-                {/* nub */}
-                <div className="h-[9vw] w-[2.5vw] rounded-r-[1vw] bg-bg md:h-[4.5vw] md:w-[1.2vw] md:rounded-r-[0.5vw]" />
-              </div>
-            </div>
+            <motion.div
+              className="h-[16vw] w-[16vw] rounded-full border-[8px] border-bg/20 border-t-bg md:h-[6vw] md:w-[6vw] md:border-[10px]"
+              animate={{ rotate: 360 }}
+              transition={{ duration: 0.7, ease: "linear", repeat: Infinity }}
+            />
           </div>
 
           <div className="flex items-end justify-center">
