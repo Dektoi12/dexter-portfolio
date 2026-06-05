@@ -92,7 +92,7 @@ function ProjectCard({ project }: { project: Project }) {
     <a
       ref={ref}
       href="#"
-      data-cursor="View project"
+      data-cursor="View Project"
       aria-label={`${project.title} — view project`}
       className="group relative flex h-svh min-h-[560px] w-full items-center overflow-hidden"
     >

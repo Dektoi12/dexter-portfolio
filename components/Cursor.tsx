@@ -101,7 +101,7 @@ export default function Cursor() {
             exit={{ scale: 0, opacity: 0 }}
             transition={{ type: "spring", stiffness: 260, damping: 22 }}
           >
-            <div className="-translate-x-1/2 -translate-y-1/2 flex items-center gap-2 whitespace-nowrap rounded-full border border-white/20 bg-black/65 px-5 py-[10px] text-[11px] font-semibold uppercase tracking-[0.14em] text-white backdrop-blur-md">
+            <div className="-translate-x-1/2 -translate-y-1/2 flex items-center gap-2 whitespace-nowrap rounded-full border border-white/20 bg-black/65 px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] text-white backdrop-blur-md">
               {label} <span aria-hidden>→</span>
             </div>
           </motion.div>

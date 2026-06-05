@@ -8,10 +8,10 @@ import HeroHeadline from "@/components/HeroHeadline";
 import MagneticButton from "@/components/ui/MagneticButton";
 import AnimatedLink from "@/components/ui/AnimatedLink";
 
-const SOCIALS = ["Instagram", "LinkedIn", "Facebook"];
+const SOCIALS = ["Instagram", "Facebook", "LinkedIn"];
 
 const BIO =
-  "Websites that look incredible and perform even better. I help businesses, startups, and individuals launch standout digital products — designing and building in Wordpress, Webflow, and Framer, plus strong design systems that scale and efficient AI automation workflows.";
+  "WEBSITES THAT LOOK INCREDIBLE AND PERFORM EVEN BETTER. I HELP BUSINESSES, STARTUPS, AND INDIVIDUALS LAUNCH STANDOUT DIGITAL PRODUCTS — DESIGNING AND BUILDING IN WORDPRESS, WEBFLOW, AND FRAMER, PLUS STRONG DESIGN SYSTEMS AND BRANDING THAT SCALE WITH A TOUCH OF EFFICIENT AI AUTOMATION WORKFLOWS.";
 
 export default function Contact() {
   const ref = useRef<HTMLElement>(null);
@@ -76,7 +76,7 @@ export default function Contact() {
           strength={0.4}
           className="rounded-full border border-fg px-8 py-4 text-xs font-semibold uppercase tracking-[0.15em] transition-colors duration-300 hover:bg-fg hover:text-bg"
         >
-          Get In Touch <span aria-hidden>→</span>
+          LET'S TALK <span aria-hidden>→</span>
         </MagneticButton>
       </div>
 
@@ -95,7 +95,7 @@ export default function Contact() {
       </div>
 
       {/* bio / about */}
-      <p className="mt-16 max-w-4xl text-base font-medium leading-relaxed tracking-[0.04em] text-muted sm:text-xl md:text-2xl">
+      <p className="mt-16 max-w-4xl text-base font-medium leading-relaxed tracking-[0.04em] text-muted sm:text-xl md:text-xl">
         {BIO}
       </p>
 

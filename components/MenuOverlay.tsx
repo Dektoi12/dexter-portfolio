@@ -15,7 +15,7 @@ const ITEMS = [
   { label: "Contact", target: "#contact" },
 ];
 
-const SOCIALS = ["Instagram", "LinkedIn", "Facebook"];
+const SOCIALS = ["Instagram", "Facebook", "LinkedIn"];
 
 const list = {
   hidden: {},

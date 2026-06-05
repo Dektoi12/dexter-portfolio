@@ -16,7 +16,7 @@ export default function DarkModeToggle() {
       onClick={toggleDarkMode}
       className="relative h-8 w-[70px] rounded-full border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fg/30 focus-visible:ring-offset-1"
       style={{
-        backgroundColor: darkMode ? "#1f1f1f" : "#e3e3e3",
+        backgroundColor: darkMode ? "#1f1f1f" : "#ddd4c3",
         borderColor: darkMode ? "#333130" : "#c2b9a8",
         boxShadow: darkMode
           ? "inset 0 1px 4px rgba(0,0,0,0.6)"
